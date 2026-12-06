@@ -1,7 +1,12 @@
+
 import { configureStore } from '@reduxjs/toolkit';
+
 import todoReducer from './feature/todoList';
 import themeReducer from './feature/themeList';
-import { loadFromLocalStorage, saveToLocalStorage } from './helper/storage';
+import {
+    loadFromLocalStorage,
+    saveToLocalStorage
+} from './helper/storage';
 
 export const store = configureStore({
     reducer: {

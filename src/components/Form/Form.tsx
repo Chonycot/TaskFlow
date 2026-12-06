@@ -1,34 +1,53 @@
 
-import {ChangeEvent, useState} from 'react'
-import { FormWrapper, FormBlock, FormLabel, FormField, FormControl } from './Form.styled'
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 
-import plusIcon from '../../assets/images/plus.png'
+import {
+    FormWrapper,
+    FormBlock,
+    FormLabel,
+    FormField,
+    FormControl
+} from './Form.styled';
 
-export const Form = (props: {createNewToDo: Function}) => {
-    const [text, setText] = useState<string>('')
+import plusIcon from '../../assets/images/plus.png';
 
+type FormProps = {
+    createNewToDo: (text: string) => void;
+};
 
-    const formSubmit = (event: React.SyntheticEvent) => {
-        event.preventDefault()
-        console.log(text)
-        if (text) {
-            props.createNewToDo(text)
-            setText('')
+export const Form = ({ createNewToDo }: FormProps) => {
+    const [text, setText] = useState<string>('');
+
+    const formSubmit = (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        const trimmedText = text.trim();
+
+        if (!trimmedText) {
+            return;
         }
-    }
+
+        createNewToDo(trimmedText);
+        setText('');
+    };
 
     return (
         <FormWrapper>
             <FormBlock action="#" onSubmit={formSubmit}>
                 <FormLabel>
-                    <FormField 
-                    value={text}
-                    type="text" 
-                    onChange={(e) => setText(e.target.value)} 
+                    <FormField
+                        value={text}
+                        type="text"
+                        onChange={(event) => setText(event.target.value)}
                     />
-                    <FormControl icon={plusIcon} />
+                    <FormControl
+                        type="submit"
+                        aria-label="Добавить задачу"
+                        icon={plusIcon}
+                    />
                 </FormLabel>
             </FormBlock>
         </FormWrapper>
-    )
-}
+    );
+};
