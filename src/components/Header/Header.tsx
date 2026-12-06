@@ -1,13 +1,16 @@
 
 import classes from './Header.module.scss';
 import { NavLink } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { toggleThemeAction } from '../../feature/themeList';
-import type { AppDispatch } from '../../store';
+import type { AppDispatch, RootState } from '../../store';
 
 export const Header = () => {
     const dispatch = useDispatch<AppDispatch>();
+    const currentTheme = useSelector(
+        (state: RootState) => state.themeList.theme
+    );
 
     const getActiveClass = ({ isActive }: { isActive: boolean }): string => {
         return isActive
@@ -16,7 +19,12 @@ export const Header = () => {
     };
 
     return (
-        <header className={classes.header}>
+        <header
+            className={classes.header}
+            style={{
+                backgroundColor: currentTheme.colors.backgroudPrimary,
+            }}
+        >
             <div className={classes.container}>
                 <NavLink to="/" className={getActiveClass}>
                     ToDo

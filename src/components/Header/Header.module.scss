@@ -1,12 +1,14 @@
+
 .header {
   position: fixed;
   top: 0;
   right: 0;
   left: 0;
   height: 50px;
-  background-color: #4682b4;
   display: flex;
   align-items: center;
+  z-index: 10;
+  transition: background-color 0.2s ease;
 }
 
 .container {
@@ -16,21 +18,62 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  position:relative;
+  position: relative;
 }
+
 .link {
   text-decoration: none;
   padding: 10px;
   color: #fff;
+  -webkit-tap-highlight-color: transparent;
 
   &.active {
     color: #ffffff33;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+    border-radius: 4px;
   }
 }
 
 .toggleButton {
   position: absolute;
-  right:0;
+  right: 0;
   top: 50%;
-transform: translateY(-50%);
+  transform: translateY(-50%);
+
+  button {
+    background: transparent;
+    border: none;
+    padding: 8px 10px;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.75;
+    }
+
+    &:active {
+      background: transparent;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
 }
