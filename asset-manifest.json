@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/TaskFlow/static/css/main.e573f20b.css",
+    "main.js": "/TaskFlow/static/js/main.7227f18a.js",
+    "index.html": "/TaskFlow/index.html",
+    "main.e573f20b.css.map": "/TaskFlow/static/css/main.e573f20b.css.map",
+    "main.7227f18a.js.map": "/TaskFlow/static/js/main.7227f18a.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e573f20b.css",
+    "static/js/main.7227f18a.js"
+  ]
+}
